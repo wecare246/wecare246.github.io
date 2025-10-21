@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeCare Foundation - Helping Sick People in Hospitals</title>
+      <link rel="icon" type="image/png" href="lg.png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background: #fafbfc;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 0.75rem 0;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(13, 115, 119, 0.1);
+        }
+        
+        .navbar-brand {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0d7377 !important;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        
+ .logo-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.logo-img {
+    width: 8em;   /* relative to parent font size */
+    height: 8em;
+    object-fit: contain;
+}  
+.logo-im{
+    width: 6em;   /* relative to parent font size */
+    height: 6em;
+    object-fit: contain;
+}
+        .navbar-nav .nav-link {
+            color: #2d3748 !important;
+            margin: 0 0.8rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: #0d7377 !important;
+        }
+        
+        .lang-switcher {
+            background: linear-gradient(135deg, #e63946 0%, #d62828 100%);
+            border: none;
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .lang-switcher:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(230, 57, 70, 0.4);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0d7377 0%, #14b8a6 100%);
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            padding-top: 95px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255,255,255,0.05) 0%, transparent 50%);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1.8rem;
+            line-height: 1.6;
+        }
+        
+        .btn-primary-custom {
+            background: #e63946;
+            color: white;
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(230, 57, 70, 0.3);
+            display: inline-block;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(230, 57, 70, 0.4);
+            background: #d62828;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .hero-icon {
+            font-size: 12rem;
+            color: rgba(193, 15, 15, 0.168);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        /* Sections */
+        section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0d7377;
+            margin-bottom: 0.8rem;
+            text-align: center;
+        }
+        
+        .section-subtitle {
+            font-size: 1rem;
+            color: #718096;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        /* About Section */
+        .about-section {
+            background: white;
+        }
+        
+        .about-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+            height: 100%;
+        }
+        
+        .about-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(13, 115, 119, 0.1);
+            border-color: #14b8a6;
+        }
+        
+        .about-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #0d7377 0%, #14b8a6 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .about-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 0.8rem;
+        }
+        
+        .about-card p {
+            color: #718096;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        
+        /* Services Section */
+        .services-section {
+            background: #fafbfc;
+        }
+        
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #e63946;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+        
+        .service-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(230, 57, 70, 0.15);
+            border-left-color: #d62828;
+        }
+        
+        .service-icon {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #e63946 0%, #d62828 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(230, 57, 70, 0.25);
+        }
+        
+        .service-content h4 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 0.4rem;
+        }
+        
+        .service-content p {
+            color: #718096;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+        
+        /* Event Section */
+        .event-section {
+            background: linear-gradient(135deg, #0d7377 0%, #14b8a6 100%);
+            color: white;
+            position: relative;
+        }
+        
+        .event-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 60%, rgba(230, 57, 70, 0.15) 0%, transparent 60%);
+        }
+        
+        .event-card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .event-date-big {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: #fff;
+        }
+        
+        .event-location-big {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #fff;
+        }
+        
+        .event-badge {
+            background: linear-gradient(135deg, #e63946 0%, #d62828 100%);
+            border: none;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            box-shadow: 0 5px 15px rgba(230, 57, 70, 0.3);
+        }
+        
+        .event-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+        
+        .event-card p {
+            font-size: 1rem;
+            margin: 1.5rem 0;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.95);
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            background: white;
+        }
+        
+        .contact-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+            height: 100%;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(13, 115, 119, 0.1);
+            border-color: #14b8a6;
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #0d7377 0%, #14b8a6 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.2rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .contact-card h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-info {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #0d7377;
+            margin: 0.6rem 0;
+        }
+        
+        .contact-label {
+            font-size: 0.85rem;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.3rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            padding: 2.5rem 0 1rem;
+        }
+        
+        .footer-content {
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-logo i {
+            color: #e63946;
+        }
+        
+        .social-links {
+            margin: 1.5rem 0;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.2rem;
+            margin: 0 0.8rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .social-links a:hover {
+            color: #e63946;
+            transform: translateY(-3px);
+        }
+        
+        /* Language Content */
+        .lang-content {
+            display: none;
+        }
+        
+        .lang-content.active {
+            display: block;
+        }
+        
+        /* Accent Elements */
+        .accent-dot {
+            width: 8px;
+            height: 8px;
+            background: #e63946;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 0.5rem;
+        }
+        
+        hr {
+            border-color: rgba(230, 57, 70, 0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .service-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .service-icon {
+                margin: 0 auto;
+            }
+            
+            section {
+                padding: 3rem 0;
+            }
+            
+            .hero-icon {
+                font-size: 8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+               <div class="logo-icon">
+    <img src="logo.png" alt="Logo" style="width: 50px; height: 50px;">
+</div>
+
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#event">Event</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item">
+                        <button class="lang-switcher" onclick="toggleLanguage()">
+                            <i class="fas fa-globe"></i> <span id="lang-btn-text">Kinyarwanda</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content">
+                    <div class="lang-content active" id="en-hero">
+                        <h1>Caring for the Sick Together</h1>
+                        <p>Join us in making a difference in the lives of hospital patients through compassion and support</p>
+                    </div>
+                    <div class="lang-content" id="rw-hero">
+                        <h1>Kwita ku Barwayi Hamwe</h1>
+                        <p>Tuzane tugire uruhare mu kuzahura ubuzima bw'abarwayi muri ibitaro binyuze mu mpuhwe</p>
+                    </div>
+                    <a href="#event" class="btn-primary-custom">
+                        <span class="lang-content active" id="en-btn">Join Our Campaign</span>
+                        <span class="lang-content" id="rw-btn">Tuzane mu Gikorwa</span>
+                    </a>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <div class="hero-icon">
+                        <i class="fas fa-hospital"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="lang-content active" id="en-about-title">
+                <h2 class="section-title">Who We Are</h2>
+                <p class="section-subtitle">WeCare Foundation is dedicated to supporting sick people in hospitals</p>
+            </div>
+            <div class="lang-content" id="rw-about-title">
+                <h2 class="section-title">Twebwe Ni Bande</h2>
+                <p class="section-subtitle">Ikigo WeCare Foundation cyibanda ku gufasha abarwayi muri ibitaro</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="lang-content active" id="en-mission">
+                            <h3>Our Mission</h3>
+                            <p>To provide compassionate care and support to hospital patients who need it most, bringing hope and healing through our actions.</p>
+                        </div>
+                        <div class="lang-content" id="rw-mission">
+                            <h3>Intego Yacu</h3>
+                            <p>Gutanga ubufasha n'impuhwe ku barwayi muri ibitaro bakeneye cyane, tuzane ibyiringiro no gukira.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <div class="lang-content active" id="en-vision">
+                            <h3>Our Vision</h3>
+                            <p>A world where no sick person feels alone or neglected, where every patient receives the care and dignity they deserve.</p>
+                        </div>
+                        <div class="lang-content" id="rw-vision">
+                            <h3>Icyerekezo Cyacu</h3>
+                            <p>Isi aho nta murwayi wumva yihebye cyangwa yirengagijwe, aho umurwayi wese ahabwa ubufasha.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="lang-content active" id="en-values">
+                            <h3>Our Values</h3>
+                            <p>Compassion, dignity, community support, and dedication to improving the lives of those who are suffering.</p>
+                        </div>
+                        <div class="lang-content" id="rw-values">
+                            <h3>Indangagaciro Zacu</h3>
+                            <p>Impuhwe, icyubahiro, ubufasha bw'abaturage, no kwiyemeza kuzamura ubuzima.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section">
+        <div class="container">
+            <div class="lang-content active" id="en-services-title">
+                <h2 class="section-title">What We Do</h2>
+                <p class="section-subtitle">Our comprehensive services for hospital patients</p>
+            </div>
+            <div class="lang-content" id="rw-services-title">
+                <h2 class="section-title">Ibyo Dukora</h2>
+                <p class="section-subtitle">Serivisi zacu zuzuye z'abarwayi muri ibitaro</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="service-content">
+                            <div class="lang-content active" id="en-service1">
+                                <h4>Cooking for Patients</h4>
+                                <p>We prepare nutritious meals for patients who don't have family support</p>
+                            </div>
+                            <div class="lang-content" id="rw-service1">
+                                <h4>Gutekera Abarwayi</h4>
+                                <p>Dutekera abarwayi badafite uwo babafasha mu muryango</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-soap"></i>
+                        </div>
+                        <div class="service-content">
+                            <div class="lang-content active" id="en-service2">
+                                <h4>Hygiene Supplies</h4>
+                                <p>Providing essential hygiene items to maintain patient cleanliness and dignity</p>
+                            </div>
+                            <div class="lang-content" id="rw-service2">
+                                <h4>Ibikoresho by'Isuku</h4>
+                                <p>Gutanga ibikoresho by'isuku byihutirwa kugira ngo abarwayi bagume basukuye</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <div class="service-content">
+                            <div class="lang-content active" id="en-service3">
+                                <h4>Medicine & Bedding</h4>
+                                <p>Helping patients afford necessary medications and comfortable bedding materials</p>
+                            </div>
+                            <div class="lang-content" id="rw-service3">
+                                <h4>Imiti na Mituweli</h4>
+                                <p>Gufasha abarwayi kwishyura imiti bakeneye na mituweli yoroshye</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="service-content">
+                            <div class="lang-content active" id="en-service4">
+                                <h4>Emotional Support</h4>
+                                <p>Visiting and counseling patients to provide emotional comfort and encouragement</p>
+                            </div>
+                            <div class="lang-content" id="rw-service4">
+                                <h4>Kuganiriza Abarwayi</h4>
+                                <p>Gusura no kuganiriza abarwayi kugira ngo tubahe ibyiringiro</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <div class="service-content">
+                            <div class="lang-content active" id="en-service5">
+                                <h4>Clothing Distribution</h4>
+                                <p>Distributing clean clothes to patients in need</p>
+                            </div>
+                            <div class="lang-content" id="rw-service5">
+                                <h4>Gutanga Imyambaro</h4>
+                                <p>Gutanga imyambaro isukuye ku barwayi bakeneye</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Section -->
+    <section id="event" class="event-section">
+        <div class="container">
+            <div class="lang-content active" id="en-event-title">
+                <h2 class="section-title text-white">Upcoming Event</h2>
+                <p class="section-subtitle text-white">Join us in our next campaign to help sick people</p>
+            </div>
+            <div class="lang-content" id="rw-event-title">
+                <h2 class="section-title text-white">Igikorwa Kizaza</h2>
+                <p class="section-subtitle text-white">Tuzane mu gikorwa cyacu gitaha cyo gufasha abarwayi</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="event-card">
+                        <div class="lang-content active" id="en-event">
+                            <h3>Patient Care Campaign</h3>
+                            <div class="event-date-big">November 9, 2025 - 7:00 AM</div>
+                            <div class="event-location-big">
+                                <i class="fas fa-map-marker-alt"></i> RWAMAGANA Provincial Hospital
+                            </div>
+                            <p>Your participation matters! Join us as we bring care, comfort, and hope to patients in need.</p>
+                            <div class="event-badge">Free Participation</div>
+                        </div>
+                        <div class="lang-content" id="rw-event">
+                            <h3>Igikorwa cyo Kwita ku Barwayi</h3>
+                            <div class="event-date-big">09/11/2025 - 7:00 AM</div>
+                            <div class="event-location-big">
+                                <i class="fas fa-map-marker-alt"></i> RWAMAGANA Provincial Hospital
+                            </div>
+                            <p>Uruhare rwawe ni ingenzi! Tuzane duhe abarwayi ubufasha, ibyiringiro n'impuhwe.</p>
+                            <div class="event-badge">Ufite Uburenganzira bwo Kwitabira</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="lang-content active" id="en-contact-title">
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">Reach out to us for donations, volunteering, or more information</p>
+            </div>
+            <div class="lang-content" id="rw-contact-title">
+                <h2 class="section-title">Tuvugishe</h2>
+                <p class="section-subtitle">Duhamagare ku mpamvu zo gutanga impano, kwiyunga, cyangwa amakuru</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <div class="lang-content active" id="en-donate">
+                            <h4>Send Donations</h4>
+                            <p class="contact-label">Mobile Money</p>
+                            <p class="contact-info">*182*8*1*15857727#</p>
+                            <p class="contact-label">WeCare Foundation Account</p>
+                            <hr style="margin: 1rem 0;">
+                            <p class="contact-label">Direct Contact</p>
+                            <p class="contact-info">0785713861</p>
+                            <p class="contact-label">Moise Nshizirungu</p>
+                        </div>
+                        <div class="lang-content" id="rw-donate">
+                            <h4>Kohereza Inkunga</h4>
+                            <p class="contact-label">Mobile Money</p>
+                            <p class="contact-info">*182*8*1*15857727#</p>
+                            <p class="contact-label">Konti ya WeCare Foundation</p>
+                            <hr style="margin: 1rem 0;">
+                            <p class="contact-label">Vugana na</p>
+                            <p class="contact-info">0785713861</p>
+                            <p class="contact-label">Moise Nshizirungu</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="lang-content active" id="en-info">
+                            <h4>For More Information</h4>
+                            <p class="contact-label">Call Us</p>
+                            <p class="contact-info">0788497013</p>
+                            <p class="contact-info">0788909181</p>
+                            <hr style="margin: 1rem 0;">
+                            <p class="contact-label">Available Monday - Saturday</p>
+                            <p style="color: #718096; font-size: 0.9rem;">8:00 AM - 5:00 PM</p>
+                        </div>
+                        <div class="lang-content" id="rw-info">
+                            <h4>Ibindi Bisobanuro</h4>
+                            <p class="contact-label">Duhamagare</p>
+                            <p class="contact-info">0788497013</p>
+                            <p class="contact-info">0788909181</p>
+                            <hr style="margin: 1rem 0;">
+                            <p class="contact-label">Turi kumurimo Ku wa mbere - Ku wa gatandatu</p>
+                            <p style="color: #718096; font-size: 0.9rem;">8:00 AM - 5:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                   <img src="ft.png"  class="logo-im"> 
+                </div>
+                <div class="lang-content active" id="en-footer">
+                    <p style="color: #999; margin: 0.5rem 0;">Dedicated to caring for sick people in hospitals</p>
+                </div>
+                <div class="lang-content" id="rw-footer">
+                    <p style="color: #999; margin: 0.5rem 0;">Twiyemeje kwita ku barwayi muri ibitaro</p>
+                </div>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/0785713861" aria-label="WhatsApp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+                <p style="margin-top: 2rem; color: #666; font-size: 0.9rem;">&copy; 2025 WeCare Foundation. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const navbarHeight = document.querySelector('.navbar').offsetHeight;
+                    const targetPosition = target.offsetTop - navbarHeight;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                    // Close mobile menu if open
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarCollapse.classList.remove('show');
+                    }
+                }
+            });
+        });
+        
+        // Language toggle
+        let currentLang = 'en';
+        
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'rw' : 'en';
+            
+            // Toggle all language content
+            document.querySelectorAll('.lang-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Show selected language
+            if (currentLang === 'rw') {
+                document.querySelectorAll('[id^="rw-"]').forEach(el => {
+                    el.classList.add('active');
+                });
+                document.getElementById('lang-btn-text').textContent = 'English';
+            } else {
+                document.querySelectorAll('[id^="en-"]').forEach(el => {
+                    el.classList.add('active');
+                });
+                document.getElementById('lang-btn-text').textContent = 'Kinyarwanda';
+            }
+        }
+        
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe cards
+        document.querySelectorAll('.about-card, .service-card, .contact-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
